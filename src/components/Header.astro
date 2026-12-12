@@ -1,0 +1,118 @@
+---
+// Starlight's header, with the www.munim.io nav on the right so the two sites read as one.
+// The theme select moves into the mobile menu; on every screen the yellow dot is the light switch.
+import config from 'virtual:starlight/user-config';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+  <div class="sl-flex print:hidden search-wrap">
+    {shouldRenderSearch && <Search />}
+  </div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <nav class="site-links" aria-label="munim.io">
+      <a href="https://www.munim.io/">Home</a>
+      <a href="https://www.munim.io/work.html">Work</a>
+      <a href="https://www.munim.io/blog/">Blog</a>
+    </nav>
+    <div class="sl-flex social-icons">
+      <SocialIcons />
+    </div>
+  </div>
+</div>
+
+<style>
+  .header {
+    display: flex;
+    gap: var(--sl-nav-gap);
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+  }
+  .title-wrapper {
+    min-width: 0;
+    align-items: center;
+  }
+  .right-group {
+    gap: 4px;
+    align-items: center;
+  }
+  .site-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .site-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: color 160ms var(--ease-out);
+  }
+  .site-links a:hover {
+    color: var(--fg);
+  }
+  .social-icons {
+    position: relative;
+    align-items: center;
+    padding-left: 12px;
+  }
+  .social-icons::before {
+    content: '';
+    width: 1px;
+    height: 14px;
+    margin-right: 6px;
+    background: var(--line-strong);
+  }
+  .social-icons :global(a) {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 -10px 0 0;
+    padding: 0;
+    border-radius: 10px;
+    color: var(--fg-2);
+    transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+  .social-icons :global(a:hover) {
+    color: var(--fg);
+    background: var(--hover);
+  }
+
+  @media (min-width: 50rem) {
+    :global(:root[data-has-sidebar]) {
+      --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+    }
+    :global(:root:not([data-has-toc])) {
+      --__toc-width: 0rem;
+    }
+    .header {
+      --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+      --__main-column-fr: calc(
+        (
+            100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+              (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+              var(--sl-content-width)
+          ) / 2
+      );
+      display: grid;
+      grid-template-columns:
+        minmax(calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))), auto)
+        1fr
+        auto;
+      align-content: center;
+    }
+  }
+</style>

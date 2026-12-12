@@ -1,0 +1,53 @@
+---
+// Bottom of the phone menu: the www.munim.io links, GitHub, and Starlight's theme select.
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+---
+
+<div class="m-foot">
+  <nav class="m-links" aria-label="munim.io">
+    <a href="/">All projects</a>
+    <a href="https://www.munim.io/">Home</a>
+    <a href="https://www.munim.io/work.html">Work</a>
+    <a href="https://www.munim.io/blog/">Blog</a>
+    <a href="https://github.com/abdulmunimjemal" rel="me">GitHub</a>
+  </nav>
+  <div class="m-prefs">
+    <span>Appearance</span>
+    <ThemeSelect />
+  </div>
+</div>
+
+<style>
+  .m-foot {
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .m-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 6px;
+    margin: 0 -8px;
+    padding: 6px 0;
+  }
+  .m-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    color: var(--fg-2);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .m-links a:hover {
+    color: var(--fg);
+  }
+  .m-prefs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    border-top: 1px solid var(--line);
+    color: var(--fg-2);
+    font-size: 15px;
+  }
+</style>

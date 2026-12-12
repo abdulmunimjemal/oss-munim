@@ -1,6 +1,6 @@
 # oss.munim.io
 
-Documentation hub for [Abdulmunim Jemal](https://github.com/abdulmunimjemal)'s
+Documentation hub for [Abdulmunim Jundurahman](https://github.com/abdulmunimjemal)'s
 open-source projects. Built with [Astro](https://astro.build) +
 [Starlight](https://starlight.astro.build).
 
@@ -11,7 +11,7 @@ First project documented here: **[promptsize](https://github.com/abdulmunimjemal
 ```bash
 pnpm install
 pnpm dev        # http://localhost:4321
-pnpm build      # static site → dist/
+pnpm build      # static site, written to dist/
 pnpm preview    # preview the built site
 ```
 
@@ -20,13 +20,14 @@ pnpm preview    # preview the built site
 ```
 src/
   content/docs/
-    index.mdx              # landing page (the OSS hub)
     promptsize/            # one folder per project
       index.mdx
       quick-start.md
       ...
-  styles/theme.css         # violet accent over Starlight defaults
-  assets/logo.svg
+  styles/tokens.css        # design tokens shared with www.munim.io
+  styles/theme.css         # Starlight themed to match www.munim.io
+  components/              # header, site title, footers (Starlight overrides)
+  pages/index.astro        # landing page (the OSS hub)
 astro.config.mjs           # site URL + sidebar navigation
 ```
 
@@ -34,7 +35,7 @@ astro.config.mjs           # site URL + sidebar navigation
 
 1. Create `src/content/docs/<project>/` and add Markdown/MDX pages.
 2. Add a sidebar group in `astro.config.mjs`.
-3. Add a `<LinkCard>` for it on the landing page (`src/content/docs/index.mdx`).
+3. Add it to the project list on the landing page (`src/pages/index.astro`).
 
 ## Deploy (to `oss.munim.io`)
 

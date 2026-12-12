@@ -1,0 +1,88 @@
+---
+// The www.munim.io header pattern: the name with the yellow dot, then where you are.
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<span class="brand">
+  <a class="brand-name" href="https://www.munim.io/"
+    ><span class="full">Abdulmunim Jundurahman</span><span class="short">Abdulmunim</span></a
+  ><button class="dot" type="button" data-theme-dot aria-label="Switch theme"
+    ><span class="tip" aria-hidden="true"></span></button
+  >
+  <a class="crumb" href={siteTitleHref}>Open source</a>
+</span>
+
+<script>
+  import '../scripts/theme-dot.ts';
+</script>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 15px;
+    letter-spacing: -0.005em;
+  }
+  .brand-name,
+  .crumb {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .brand-name {
+    font-weight: 560;
+    color: var(--fg);
+    text-decoration: none;
+    transition: opacity 160ms var(--ease-out);
+  }
+  .brand-name:hover {
+    opacity: 0.72;
+  }
+  .short {
+    display: none;
+  }
+  .crumb {
+    position: relative;
+    min-width: 44px;
+    margin-left: 22px;
+    padding-left: 22px;
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: color 160ms var(--ease-out);
+  }
+  .crumb::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 14px;
+    margin-top: -7px;
+    background: var(--line-strong);
+  }
+  .crumb:hover {
+    color: var(--fg);
+  }
+  @media (max-width: 64rem) {
+    .full {
+      display: none;
+    }
+    .short {
+      display: inline;
+    }
+  }
+  @media (max-width: 400px) {
+    .crumb {
+      margin-left: 14px;
+      padding-left: 14px;
+    }
+  }
+  /* the narrowest phones: the menu carries the way back to all projects */
+  @media (max-width: 365px) {
+    .crumb {
+      display: none;
+    }
+  }
+</style>

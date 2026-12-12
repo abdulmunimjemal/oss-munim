@@ -1,0 +1,54 @@
+---
+// Starlight's footer (edit link, last updated, pagination), closed by the www.munim.io site footer.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default />
+<div class="doc-foot">
+  <span>Abdulmunim Jundurahman</span>
+  <nav class="f-links" aria-label="Footer">
+    <a href="/">All projects</a>
+    <a href="https://www.munim.io/">Home</a>
+    <a href="https://www.munim.io/work.html">Work</a>
+    <a href="https://www.munim.io/blog/">Blog</a>
+    <a href="https://github.com/abdulmunimjemal" rel="me">GitHub</a>
+  </nav>
+</div>
+
+<style>
+  .doc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 72px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--fg-2);
+    font-size: 14px;
+  }
+  .f-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+    margin: 0 -8px;
+  }
+  .f-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: color 160ms var(--ease-out);
+  }
+  .doc-foot > span {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .f-links a:hover {
+    color: var(--fg);
+  }
+</style>

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "oss.munim.io — documentation hub for Munim's open-source projects.",
+  "description": "oss.munim.io: documentation hub for Abdulmunim Jundurahman's open-source projects.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,9 +12,8 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.39.2",
-    "@fontsource-variable/bricolage-grotesque": "^5.2.10",
-    "@fontsource-variable/hanken-grotesk": "^5.2.8",
-    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "astro": "^6.4.2",
     "sharp": "^0.34.5"
   },

@@ -1,21 +1,24 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { munimDark, munimLight } from "./src/code-themes.mjs";
 
 // Append a "View on GitHub" link to every tool's sidebar group, so each page
 // links to that tool's repo (the global nav icon only points at the profile).
 // The group label is usually the repo name; REPO_OVERRIDES handles the few that
-// differ (e.g. codescope's repo is published as codescope-mcp).
+// differ (codescope's repo is published as codescope-mcp).
+// Groups start collapsed; Starlight always opens the one holding the current page.
 const REPO_OVERRIDES = { codescope: "codescope-mcp" };
 function withRepoLinks(groups) {
   return groups.map((group) =>
     "items" in group
       ? {
           ...group,
+          collapsed: true,
           items: [
             ...group.items,
             {
-              label: "View on GitHub ↗",
+              label: "View on GitHub",
               link: `https://github.com/abdulmunimjemal/${REPO_OVERRIDES[group.label] ?? group.label}`,
               attrs: { target: "_blank", rel: "noopener" },
             },
@@ -30,14 +33,14 @@ export default defineConfig({
   site: "https://oss.munim.io",
   integrations: [
     starlight({
-      title: "Munim · OSS",
+      title: "Abdulmunim Jundurahman · Open source",
       description:
-        "Small, sharp open-source tools for building with LLMs — by Abdulmunim Jemal.",
-      logo: {
-        light: "./src/assets/logo-light.svg",
-        dark: "./src/assets/logo-dark.svg",
-        replacesTitle: false,
-      },
+        "Small open-source tools for people building with AI, with install guides and reference docs. By Abdulmunim Jundurahman.",
+      favicon: "/favicon.svg",
+      head: [
+        { tag: "meta", attrs: { name: "author", content: "Abdulmunim Jundurahman" } },
+        { tag: "meta", attrs: { name: "theme-color", content: "#FBFAF8" } },
+      ],
       social: [
         {
           icon: "github",
@@ -48,29 +51,66 @@ export default defineConfig({
       editLink: {
         baseUrl: "https://github.com/abdulmunimjemal/oss-munim/edit/main/",
       },
+      components: {
+        Header: "./src/components/Header.astro",
+        SiteTitle: "./src/components/SiteTitle.astro",
+        MobileMenuFooter: "./src/components/MobileMenuFooter.astro",
+        Footer: "./src/components/Footer.astro",
+      },
       customCss: [
-        "@fontsource-variable/bricolage-grotesque",
-        "@fontsource-variable/hanken-grotesk",
-        "@fontsource/ibm-plex-mono/400.css",
-        "@fontsource/ibm-plex-mono/500.css",
-        "@fontsource/ibm-plex-mono/600.css",
+        "@fontsource-variable/instrument-sans/wdth.css",
+        "@fontsource-variable/jetbrains-mono",
+        "./src/styles/tokens.css",
         "./src/styles/theme.css",
       ],
       lastUpdated: true,
       expressiveCode: {
-        // Render terminal-output samples (ansi/console) as realistic terminal
-        // windows — macOS title bar + traffic-light dots. Shell blocks already
-        // get a terminal frame by default.
-        defaultProps: {
-          overridesByLang: {
-            "ansi,console,shellsession,shell-session,output": {
-              frame: "terminal",
-            },
-          },
-        },
-        styles: {
+        // Colours from the www.munim.io blog. One plain frame for every block:
+        // no window chrome, just the code and a copy button.
+        themes: [munimDark, munimLight],
+        useStarlightDarkModeSwitch: true,
+        defaultProps: { frame: "code" },
+        styleOverrides: {
+          borderRadius: "12px",
+          borderColor: "var(--line)",
+          borderWidth: "1px",
+          codeBackground: "var(--code-bg)",
+          codeFontFamily: "var(--mono)",
+          codeFontSize: "13.5px",
+          codeLineHeight: "1.7",
+          codePaddingBlock: "16px",
+          codePaddingInline: "20px",
+          codeSelectionBackground: "var(--select)",
+          uiFontFamily: "var(--sans)",
+          scrollbarThumbColor: "var(--line-strong)",
+          scrollbarThumbHoverColor: "var(--fg-3)",
           frames: {
-            frameBoxShadowCssValue: "0 16px 40px -22px rgba(0, 0, 0, 0.8)",
+            frameBoxShadowCssValue: "none",
+            editorBackground: "var(--code-bg)",
+            terminalBackground: "var(--code-bg)",
+            editorActiveTabBackground: "var(--code-bg)",
+            editorTabBarBackground: "var(--code-bg)",
+            editorTabBarBorderBottomColor: "var(--line)",
+            editorActiveTabIndicatorTopColor: "transparent",
+            editorActiveTabIndicatorBottomColor: "var(--fg)",
+            editorActiveTabForeground: "var(--fg-2)",
+            terminalTitlebarBackground: "var(--code-bg)",
+            terminalTitlebarBorderBottomColor: "var(--line)",
+            terminalTitlebarForeground: "var(--fg-2)",
+            terminalTitlebarDotsOpacity: "0",
+            inlineButtonForeground: "var(--fg-2)",
+            inlineButtonBackground: "var(--fg)",
+            inlineButtonBackgroundIdleOpacity: "0",
+            inlineButtonBackgroundHoverOrFocusOpacity: "0.06",
+            inlineButtonBackgroundActiveOpacity: "0.1",
+            inlineButtonBorder: "var(--line-strong)",
+            inlineButtonBorderOpacity: "1",
+            tooltipSuccessBackground: "var(--fg)",
+            tooltipSuccessForeground: "var(--bg)",
+          },
+          textMarkers: {
+            markBackground: "var(--flash)",
+            markBorderColor: "var(--line-strong)",
           },
         },
       },
@@ -87,6 +127,11 @@ export default defineConfig({
             { label: "Benchmarks", link: "/codescope/benchmarks/" },
             { label: "Programmatic API", link: "/codescope/api/" },
           ],
+        },
+        {
+          label: "judgekit",
+          link: "https://github.com/abdulmunimjemal/judgekit",
+          attrs: { target: "_blank", rel: "noopener" },
         },
         {
           label: "toolsift",
