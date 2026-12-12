@@ -5,7 +5,7 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
 
 <span class="brand">
   <a class="brand-name" href="https://www.munim.io/"
-    ><span class="full">Abdulmunim Jundurahman</span><span class="short">Abdulmunim</span></a
+    >Abdulmunim Jundurahman</a
   ><button class="dot" type="button" data-theme-dot aria-label="Switch theme"
     ><span class="tip" aria-hidden="true"></span></button
   >
@@ -40,9 +40,6 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
   .brand-name:hover {
     opacity: 0.72;
   }
-  .short {
-    display: none;
-  }
   .crumb {
     position: relative;
     min-width: 44px;
@@ -65,22 +62,14 @@ const { siteTitleHref } = Astro.locals.starlightRoute;
   .crumb:hover {
     color: var(--fg);
   }
-  @media (max-width: 64rem) {
-    .full {
-      display: none;
-    }
-    .short {
-      display: inline;
-    }
-  }
   @media (max-width: 400px) {
     .crumb {
       margin-left: 14px;
       padding-left: 14px;
     }
   }
-  /* the narrowest phones: the menu carries the way back to all projects */
-  @media (max-width: 365px) {
+  /* phones: the full name stays; the menu carries the way back to all projects */
+  @media (max-width: 560px) {
     .crumb {
       display: none;
     }

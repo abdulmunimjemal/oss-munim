@@ -98,13 +98,13 @@ const count = featured.length + more.length;
       <nav class="nav" aria-label="Primary">
         <span class="brand"
           ><a href="https://www.munim.io/"
-            ><span class="full">Abdulmunim Jundurahman</span><span class="short">Abdulmunim</span></a
+            ><span class="full">Abdulmunim Jundurahman</span></a
           ><button class="dot" type="button" data-theme-dot aria-label="Switch theme"
             ><span class="tip" aria-hidden="true"></span></button
           ></span
         >
         <div class="nav-links">
-          <a href="https://www.munim.io/">Home</a>
+          <a class="nav-home" href="https://www.munim.io/">Home</a>
           <a href="https://www.munim.io/work.html">Work</a>
           <a href="https://www.munim.io/blog/">Blog</a>
         </div>
@@ -828,10 +828,10 @@ const count = featured.length + more.length;
         .f-links { margin: 0 0 0 -7px; }
       }
       @media (max-width: 420px) {
-        .brand .full { display: none; }
-        .brand .short { display: inline; }
         .nav { gap: 12px; }
         .nav-links { gap: 0; }
+        /* the name already links home; keep the full name visible on phones */
+        .nav-links a.nav-home { display: none; }
       }
       @media (max-width: 350px) {
         html { --gutter: 16px; }
