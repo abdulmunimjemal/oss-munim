@@ -57,9 +57,15 @@ const principles = [
   { t: 'Typed and tested', d: 'Strict types, real test suites, and docs that stay in sync with the code they describe.' },
 ];
 
-const title = 'Open source · Abdulmunim Jundurahman';
+const NOVA = {
+  releases: `${GH}/nova/releases`,
+  docs: 'https://abdulmunimjemal.github.io/nova/',
+  repo: `${GH}/nova`,
+};
+
+const title = 'Nova and open source · Abdulmunim Jundurahman';
 const description =
-  'Small open-source tools for people building with AI, with install guides and reference docs. By Abdulmunim Jundurahman.';
+  'Nova, a voice assistant for macOS, free for personal use, and small open-source tools for people building with AI. By Abdulmunim Jundurahman.';
 const count = featured.length + more.length;
 ---
 
@@ -111,8 +117,31 @@ const count = featured.length + more.length;
       </nav>
 
       <main id="main">
+        <section class="nova" aria-labelledby="h-nova">
+          <div class="nova-card">
+            <a class="nova-art" href="/nova/" tabindex="-1" aria-hidden="true">
+              <img src="/nova-banner.jpg" width="1600" height="683" alt="" fetchpriority="high" />
+            </a>
+            <div class="nova-body">
+              <h1 id="h-nova">Nova</h1>
+              <p class="nova-pitch">
+                A voice assistant for macOS that hears you, sees your screen and works the apps you already
+                use.
+              </p>
+              <div class="nova-actions">
+                <a class="btn primary" href={NOVA.releases}>Get Nova</a>
+                <a class="btn" href={NOVA.docs}>Read the docs</a>
+                <a class="btn" href={NOVA.repo}>GitHub</a>
+              </div>
+              <p class="nova-meta">
+                Free for personal use, source available. <a class="u" href="/nova/">Overview and install</a>
+              </p>
+            </div>
+          </div>
+        </section>
+
         <header class="page-head">
-          <h1>Open source</h1>
+          <h2>Open source</h2>
           <p class="lede">
             Small tools for people building with AI. Each one does <b>one job</b>, and each has its docs
             here: how to install it, how to use it, and the full reference.
@@ -197,7 +226,7 @@ const count = featured.length + more.length;
             }
           </ul>
           <p class="note">
-            Every project is MIT or Apache licensed. The source, issues and releases are on
+            Every tool is MIT or Apache licensed. The source, issues and releases are on
             <a class="u" href={GH} rel="me">GitHub</a>.
           </p>
         </section>
@@ -427,11 +456,81 @@ const count = featured.length + more.length;
         color: var(--fg);
       }
 
+      /* ---------- Nova, the featured project ---------- */
+      .nova {
+        padding-top: 40px;
+      }
+      .nova-card {
+        overflow: hidden;
+        border-radius: 16px;
+        background: var(--bg-raised);
+        box-shadow: 0 0 0 1px var(--line-strong);
+      }
+      .nova-art {
+        display: block;
+        background: #14111f;
+      }
+      .nova-art img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .nova-body {
+        padding: 20px 24px 22px;
+      }
+      .nova h1 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.15;
+        font-weight: 560;
+        letter-spacing: -0.024em;
+      }
+      .nova-pitch {
+        margin-top: 8px;
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--fg-2);
+        text-wrap: pretty;
+      }
+      .nova-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 10px;
+        font-weight: 520;
+        box-shadow: inset 0 0 0 1px var(--line-strong);
+        transition: background-color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+      }
+      .btn:hover {
+        background: var(--hover);
+      }
+      .btn.primary {
+        background: var(--fg);
+        color: var(--bg);
+        box-shadow: none;
+      }
+      .btn.primary:hover {
+        opacity: 0.86;
+      }
+      .nova-meta {
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: var(--fg-3);
+      }
+
       /* ---------- page head ---------- */
       .page-head {
-        padding-top: 72px;
+        padding-top: 88px;
       }
-      .page-head h1 {
+      .page-head h2 {
         font-size: 30px;
         line-height: 1.15;
         font-weight: 540;
@@ -802,6 +901,7 @@ const count = featured.length + more.length;
       @keyframes rise {
         from { opacity: 0; transform: translateY(6px); }
       }
+      .js .nova,
       .js .page-head > *,
       .js .sec {
         animation: rise 520ms var(--ease-out) both;
@@ -815,8 +915,13 @@ const count = featured.length + more.length;
         html { --gutter: 20px; }
         .nav { height: 56px; margin-top: 0; gap: 16px; }
         .nav-links { gap: 2px; }
-        .page-head { padding-top: 48px; }
-        .page-head h1 { font-size: 26px; }
+        .nova { padding-top: 20px; }
+        .nova-body { padding: 16px 18px 18px; }
+        .nova h1 { font-size: 26px; }
+        .nova-actions .btn.primary { flex-basis: 100%; }
+        .nova-actions .btn:not(.primary) { flex: 1 1 0; white-space: nowrap; padding: 0 10px; }
+        .page-head { padding-top: 64px; }
+        .page-head h2 { font-size: 26px; }
         .sec { margin-top: 72px; }
         .list { margin: 0 -10px; }
         .row { padding: 12px 10px; }
@@ -846,9 +951,10 @@ const count = featured.length + more.length;
         html { --meta: 152px; --gap: 56px; --col: 640px; --off: calc(var(--meta) + var(--gap)); }
         body { font-size: 15.5px; }
         .page { max-width: calc(var(--off) + var(--col) + var(--gutter) * 2); }
-        .page-head { margin-left: var(--off); }
-        .page-head { padding-top: 96px; }
-        .page-head h1 { font-size: 36px; line-height: 1.1; font-weight: 560; letter-spacing: -0.03em; }
+        .nova, .page-head { margin-left: var(--off); }
+        .nova { padding-top: 48px; }
+        .page-head { padding-top: 112px; }
+        .nova h1, .page-head h2 { font-size: 36px; line-height: 1.1; font-weight: 560; letter-spacing: -0.03em; }
         .lede { margin-top: 18px; font-size: 18px; }
 
         .sec {
@@ -881,7 +987,7 @@ const count = featured.length + more.length;
       @media (min-width: 1680px) {
         html { --meta: 184px; --gap: 64px; --col: 680px; }
         body { font-size: 16px; }
-        .page-head h1 { font-size: 40px; }
+        .nova h1, .page-head h2 { font-size: 40px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {

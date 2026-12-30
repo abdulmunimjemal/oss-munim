@@ -8,7 +8,7 @@ import { munimDark, munimLight } from "./src/code-themes.mjs";
 // The group label is usually the repo name; REPO_OVERRIDES handles the few that
 // differ (codescope's repo is published as codescope-mcp).
 // Groups start collapsed; Starlight always opens the one holding the current page.
-const REPO_OVERRIDES = { codescope: "codescope-mcp" };
+const REPO_OVERRIDES = { codescope: "codescope-mcp", Nova: "nova" };
 function withRepoLinks(groups) {
   return groups.map((group) =>
     "items" in group
@@ -115,6 +115,20 @@ export default defineConfig({
         },
       },
       sidebar: withRepoLinks([
+        {
+          label: "Nova",
+          items: [
+            { label: "Overview", link: "/nova/" },
+            { label: "Install and quick start", link: "/nova/quick-start/" },
+            { label: "What Nova can do", link: "/nova/what-it-can-do/" },
+            { label: "Privacy and licence", link: "/nova/privacy-and-licence/" },
+            {
+              label: "Full Nova docs",
+              link: "https://abdulmunimjemal.github.io/nova/",
+              attrs: { target: "_blank", rel: "noopener" },
+            },
+          ],
+        },
         {
           label: "codescope",
           items: [

@@ -1,10 +1,14 @@
 # oss.munim.io
 
 Documentation hub for [Abdulmunim Jundurahman](https://github.com/abdulmunimjemal)'s
-open-source projects. Built with [Astro](https://astro.build) +
+projects. [Nova](https://oss.munim.io/nova/), a voice assistant for macOS
+(free for personal use, source available), comes first; then the open-source
+tools. Built with [Astro](https://astro.build) +
 [Starlight](https://starlight.astro.build).
 
-First project documented here: **[promptsize](https://github.com/abdulmunimjemal/promptsize)**.
+Featured project: **[Nova](https://github.com/abdulmunimjemal/nova)**. Its full
+docs live at <https://abdulmunimjemal.github.io/nova/>; the pages here are a short
+introduction.
 
 ## Develop
 
@@ -20,6 +24,7 @@ pnpm preview    # preview the built site
 ```
 src/
   content/docs/
+    nova/                  # the featured project, first in the sidebar
     promptsize/            # one folder per project
       index.mdx
       quick-start.md
