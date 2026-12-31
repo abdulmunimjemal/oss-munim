@@ -1,59 +1,62 @@
 ---
 title: How it works
-description: The graph, kind-aware resolution, parallel parsing, and watch-first incremental indexing.
+description: The project is linked twice, as it was and as it is, and the two are compared. No index, no guessing.
 ---
 
-## The pipeline
+A compiler answers "is this code right?". codescope answers a narrower question, "what
+did this edit do?", and that can be answered quickly without building anything.
 
-1. **Parse.** Every supported file is parsed with tree-sitter (WASM grammars)
-   into definitions (functions, classes, methods, …) and references (calls,
-   imports). A single config-driven walk classifies nodes per grammar, so adding
-   a language is a table entry, not a new query file.
+## Two versions, compared
 
-2. **Store.** Symbols and references go into a local SQLite database with a
-   **trigram FTS5 index** for fast substring search at scale. References are
-   stored *by name* and resolved to definitions lazily at query time — so editing
-   one file never invalidates another file's stored data.
+1. **Read.** Every source file is parsed, on all cores. For each file codescope keeps the
+   definitions, the references and the scopes, and drops the rest.
+2. **Link.** Each reference is followed to the definition it means: through scopes,
+   imports, re-exports, inheritance and inferred types.
+3. **Do it again for the last commit.** Only the files git says are different are read a
+   second time.
+4. **Compare.** A reference that led to something before and leads nowhere now is broken.
+   So is a call that no longer fits. If code much like the removed code turned up under
+   another name, that is where it went.
+5. **Walk outwards** from what changed, through callers, to the tests.
 
-3. **Resolve.** Calls resolve **kind-aware**: a bare `foo()` resolves to a
-   *function* named `foo`, while `x.foo()` resolves to a *method* named `foo`.
-   This sidesteps the classic name-collision explosion (a project that defines a
-   function called `push` doesn't get conflated with every `array.push()`).
-   Ambiguous, library-ish names are left unexpanded rather than blowing up a
-   neighbourhood.
+## Proven and possible
 
-4. **Watch.** A file watcher re-indexes each file on save — read + parse +
-   replace — in roughly half a millisecond. Updates are per-file and
-   content-hash gated, so the graph is always current and a re-scan skips
-   everything unchanged.
+For each reference there are three outcomes:
 
-## Watch-first: the graph is never stale
+- **Proven.** Scopes, imports and types lead to one definition. Only these are called broken.
+- **Possible.** The name fits, but the type of what it is asked of cannot be told. These
+  are listed apart, as possible.
+- **Not ours.** It leads into the standard library or an installed package.
 
-Refreshing the graph after you edit one file costs about **0.5 ms** on a
-3,000-file repo — thousands of times cheaper than a full re-index. codescope
-re-indexes on every save, so an agent always queries the code as it is *now*,
-not a snapshot from when the session started.
+A tool that is wrong a third of the time gets ignored, by people and by agents. So where
+there is doubt, codescope says less.
 
-## Parallel parsing
+## No index
 
-Profiling shows indexing is ~85% parsing and ~15% database insert. codescope
-fans parsing across a **pool of worker threads** (one per core) while the main
-thread owns SQLite and inserts results as they arrive. On a 3,500-file repo this
-takes a full index from ~5 s to ~2.5 s. If worker threads aren't available, it
-falls back to single-threaded parsing — so it stays correct everywhere.
+Earlier versions kept a database and a watcher to keep it fresh. An index is one more
+thing that can be out of date, and agents change files, switch branches and open
+worktrees faster than anything can follow. 1.0 keeps nothing. Reading all of Django takes
+0.2 seconds, so there is little to save.
 
-## Why a graph beats grep
+As an MCP server it does remember the files it has read, by their size and time, for as
+long as the server runs.
 
-`grep` finds *text*; codescope understands *structure*. It knows `run` is a
-method on `Service`, that `loadConfig` is called from three places, and that a
-bare `parse()` is a different thing from `obj.parse()`. Tools return `file:line`
-plus signatures — and a bounded **call neighbourhood** — so an agent gets the
-relevant slice of the codebase for a change without opening a dozen files. That's
-the token and tool-call saving measured in the [benchmarks](/codescope/benchmarks/).
+## What it is made of
 
-## Honest limits
+It is written in Rust. TypeScript and JavaScript are parsed by [oxc](https://oxc.rs), Python by
+the parser of [ruff](https://github.com/astral-sh/ruff), Java and C# by
+[tree-sitter](https://tree-sitter.github.io), and Go, Rust, PHP, C and C++ by parsers written for
+this. The names in the standard libraries come from TypeScript's own declarations,
+[typeshed](https://github.com/python/typeshed), Rust's sources and PHP's stubs. Everything after parsing, which is where the
+answers come from, is codescope's own.
 
-References resolve by **name + call shape**, not full type/scope analysis — it's
-a fast heuristic graph, not a compiler. Cross-file import→definition resolution
-(following an import to a specific definition file) and type-aware method
-resolution are the roadmap items for pushing precision toward 1.0.
+It is one program, about 26 MB, with no runtime to install next to it.
+
+## What it is not
+
+- **Not a type checker.** It reports names, members, imports, calls and required members
+  that no longer fit. It will not tell you that a `string` went where a `number` belongs
+  in TypeScript, Python or Go. Keep `tsc`, pyright and `go build`.
+- **Not a linter.** It has no opinion on style.
+- **Not a judge of behaviour.** If the code fits together and does the wrong thing, only a
+  test will notice. That is why `check` ends with the tests to run.

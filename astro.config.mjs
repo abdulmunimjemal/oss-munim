@@ -134,12 +134,13 @@ export default defineConfig({
           items: [
             { label: "Introduction", link: "/codescope/" },
             { label: "Quick start", link: "/codescope/quick-start/" },
-            { label: "MCP tools", link: "/codescope/mcp-tools/" },
-            { label: "CLI", link: "/codescope/cli/" },
+            { label: "With your agent", link: "/codescope/mcp-tools/" },
+            { label: "Commands", link: "/codescope/cli/" },
+            { label: "CI and JSON", link: "/codescope/api/" },
             { label: "Languages", link: "/codescope/languages/" },
             { label: "How it works", link: "/codescope/how-it-works/" },
-            { label: "Benchmarks", link: "/codescope/benchmarks/" },
-            { label: "Programmatic API", link: "/codescope/api/" },
+            { label: "How right is it?", link: "/codescope/benchmarks/" },
+            { label: "Coming from 0.5", link: "/codescope/upgrading/" },
           ],
         },
         {

@@ -1,86 +1,60 @@
 ---
 title: codescope
-description: Local-first codebase knowledge-graph MCP server. Parses your repo into a symbol graph and serves it to AI coding agents so they stop wasting tokens re-scanning files.
+description: Your coding agent just changed a function. codescope says what it broke, what else is affected and which tests to run.
 ---
 
-import { Icon, LinkCard, Badge } from '@astrojs/starlight/components';
+import { LinkButton, LinkCard } from '@astrojs/starlight/components';
 
-**A codebase knowledge graph for your AI agent.** codescope indexes your repo
-into a local SQLite symbol graph and serves it over MCP — so Claude Code, Cursor,
-and Codex can answer "where is `X`, who calls it, what's in this file" in a few
-tokens and one tool call, instead of `grep`-ing and reading whole files.
+**Your coding agent just changed a function. What did it break?**
 
-Coding agents burn tokens and tool calls re-discovering your code on every
-session. codescope does the discovery once, keeps it fresh as you type, and hands
-the agent the *answer* — not a pile of file contents.
+codescope answers before anything is run. It follows the code the way the
+language does (imports, scopes, types), compares your files with the last commit,
+and names the lines it is sure are broken, and those that need a look.
 
-```ansi
-  codescope
+```console
+$ codescope check
+Compared with the last commit: 1 source file changed.
 
-  ✓ indexed 262 files · 1,956 symbols · 23,881 refs  in 670ms
-  ↻ watching for changes
+BROKEN: 3 places
+  Cart.total (src/cart.ts:10): renamed to `grandTotal`, src/cart.ts:10
+    src/checkout.ts:4: const due = cart.total()
+    src/receipt.ts:5: return [...rows, `Total: ${cart.total()}`].join('\n')
+    src/refund.ts:3: export const refund = (cart: Cart) => -cart.total()
 
-  > search loadConfig
-  function export loadConfig — src/config.ts:12  ·  function loadConfig(): Config
+CHANGED
+  src/cart.ts:10 Cart.total (method): renamed to `grandTotal`, 3 uses in 3 files before
+  src/cart.ts:3 Cart (class): body, 4 uses in 4 files
 
-  > callers handleRequest
-  src/server.ts:88   route
-  src/worker.ts:41   processJob
-
-  > affected src/store.ts
-  3 test file(s) affected: test/store.test.ts, test/mcp.test.ts, test/indexer.test.ts
+TESTS TO RUN: 1 file, likeliest first
+  test/checkout.test.ts  (through Cart, 1 step): 1 test
+  npx vitest run test/checkout.test.ts
 ```
 
-<div class="cs-features">
-  <div class="cs-feature">
-    <span class="cs-feature__icon cs-ico--gold"><Icon name="setting" /></span>
-    <div class="cs-feature__body">
-      <p class="cs-feature__title">100% local</p>
-      <p>tree-sitter + SQLite. No API key, no network, no telemetry. Your code never leaves the machine.</p>
-    </div>
-  </div>
-  <div class="cs-feature">
-    <span class="cs-feature__icon cs-ico--violet"><Icon name="random" /></span>
-    <div class="cs-feature__body">
-      <p class="cs-feature__title">Watch-first</p>
-      <p>A file watcher re-indexes each file on save in ~0.5&nbsp;ms, so the agent always queries current code — never a stale snapshot.</p>
-    </div>
-  </div>
-  <div class="cs-feature">
-    <span class="cs-feature__icon cs-ico--green"><Icon name="puzzle" /></span>
-    <div class="cs-feature__body">
-      <p class="cs-feature__title">21 languages</p>
-      <p>TypeScript, JS, TSX, Python, Go, Rust, Java, Ruby, C, C++, C#, PHP, Scala, Solidity, Zig, Kotlin, Objective-C, Lua, Bash, OCaml, ReScript.</p>
-    </div>
-  </div>
-  <div class="cs-feature">
-    <span class="cs-feature__icon cs-ico--pink"><Icon name="rocket" /></span>
-    <div class="cs-feature__body">
-      <p class="cs-feature__title">Faster &amp; leaner than the incumbent</p>
-      <p>Measured vs codegraph: 3.5–7.6× faster indexing, 3–5× smaller index, fewer tokens per answer, and higher caller accuracy. <a href="/codescope/benchmarks/">See benchmarks</a>.</p>
-    </div>
-  </div>
-</div>
-
-## Install in one command
+Your agent gets this by itself. After an edit that breaks something, a hook hands it
+the lines to fix. After an edit that breaks nothing, it says nothing.
 
 ```bash
-npx codescope-mcp install
+npm install -g codescope-mcp
+codescope install claude     # or codex, cursor, vscode
 ```
 
-This wires codescope into Claude Code and Cursor automatically. Restart your
-agent and it can query your codebase graph.
+<div class="not-content" style="display:flex;flex-wrap:wrap;gap:10px">
+  <LinkButton href="/codescope/quick-start/" icon="right-arrow">Quick start</LinkButton>
+  <LinkButton href="https://github.com/abdulmunimjemal/codescope-mcp" variant="minimal" icon="github">GitHub</LinkButton>
+</div>
 
-## Next steps
+## In short
 
-<LinkCard title="Quick start" href="/codescope/quick-start/" description="Index a repo and wire it into your agent in two minutes." />
-<LinkCard title="MCP tools" href="/codescope/mcp-tools/" description="The seven graph tools your agent gets, and when each is used." />
-<LinkCard title="Benchmarks" href="/codescope/benchmarks/" description="Measured head-to-head vs codegraph — speed, size, tokens, and accuracy." />
+- **Ten languages, read properly.** TypeScript, JavaScript, Python, Go, Java, C#, Rust, C, C++ and PHP,
+  each checked against its own compiler or type checker.
+- **Nothing to build first.** No index, no server to keep warm. Every answer reads the
+  files as they are now: 0.5 seconds for Django, 3.9 for VS Code.
+- **Quiet.** Across 2,227 commits that had been merged into 20 projects, it spoke up on 14.
+- **Local.** One program of about 26 MB. It makes no network calls and has no telemetry.
 
----
+## Next
 
-<p>
-  <Badge text="MIT" variant="note" /> &nbsp;
-  <Badge text="MCP server" variant="tip" /> &nbsp;
-  <a href="https://github.com/abdulmunimjemal/codescope-mcp">github.com/abdulmunimjemal/codescope-mcp</a>
-</p>
+<LinkCard title="Quick start" href="/codescope/quick-start/" description="Set it up in a project and watch it catch something." />
+<LinkCard title="With your agent" href="/codescope/mcp-tools/" description="What the hook and the MCP tool do, and when they speak." />
+<LinkCard title="How right is it?" href="/codescope/benchmarks/" description="Compared with compilers, with real agents' patches, and with codegraph." />
+<LinkCard title="Coming from 0.5" href="/codescope/upgrading/" description="1.0 is a new program under the same name." />
