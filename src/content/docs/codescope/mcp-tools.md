@@ -1,113 +1,61 @@
 ---
-title: MCP tools
-description: The graph tools codescope exposes to your AI agent, and when each is used.
+title: With your agent
+description: The hook that speaks up after a breaking edit, and the one MCP tool with five questions.
 ---
 
-codescope registers these tools over MCP. Their descriptions are written *for the
-agent* — they nudge it to query the graph instead of grepping and reading whole
-files.
+`codescope install claude` adds two things: a hook, which works without the
+agent thinking of it, and a tool, which the agent can ask.
 
-## search_symbols
+## The hook
 
-Fuzzy substring search over definitions (functions, classes, methods, interfaces,
-types, enums) across the whole repo. The agent's replacement for `grep`/`glob`
-when locating where something is defined.
-
-```text
-search_symbols(query: string, kind?: SymbolKind, limit?: number)
-```
-
-```ansi
-  > search_symbols loadConfig
-  function export loadConfig — src/config.ts:12  ·  function loadConfig(): Config
-  type     ConfigShape       — src/config.ts:4   ·  type ConfigShape = { … }
-```
-
-## get_symbol
-
-Look up a definition by its exact name — kind, `file:line`, and signature.
+It runs after every edit and every shell command Claude Code makes, when you send a prompt,
+and before the agent stops. Where nothing changed it is done after a look at `git status`. If something is left broken, the
+agent reads this before it does anything else:
 
 ```text
-get_symbol(name: string, limit?: number)
+codescope: after this edit, still to fix:
+BROKEN: 3 places
+  Cart.total (src/cart.ts:10): renamed to `grandTotal`, src/cart.ts:10
+    src/checkout.ts:4: const due = cart.total()
+    src/receipt.ts:5: return [...rows, `Total: ${cart.total()}`].join('\n')
+    src/refund.ts:3: export const refund = (cart: Cart) => -cart.total()
 ```
 
-## find_callers
+It is made to stay out of the way:
 
-The distinct callers of a function/method (both bare `foo()` and `x.foo()`),
-grouped by file. "Who depends on this?"
+- An edit that breaks nothing costs no tokens: the hook prints nothing.
+- It says each thing once. While the agent works through the list, it does not repeat it.
+- What was already broken when the session began is left out. That is somebody else's work.
+- When the agent wants to stop and something it broke is still broken, the hook sends
+  it back once with the list. Once only, so it cannot keep the agent from finishing.
+- If anything goes wrong inside the hook, it is silent.
+
+## The tool
+
+There is one MCP tool, `codescope`. It only reads.
+
+| `do` | Answers |
+|---|---|
+| `check` | What did my edits break, what do they affect, which tests should run? |
+| `uses` | What uses this? Every line, by meaning and not by text. |
+| `find` | Where is that? The likeliest places for a question in words. |
+| `show` | The source of something, what it uses and who uses it. Or the outline of a file. |
+| `tests` | Which test files run this, likeliest first? |
+
+| Also | |
+|---|---|
+| `what` | For `find`: the words. For `uses`, `show` and `tests`: `name`, `Owner.name`, `file:name` or `file:line` |
+| `base` | For `check`: a branch or commit to compare with |
+| `all` | Do not shorten long lists |
+| `root` | Another folder, for example a second worktree |
+
+One tool with five questions keeps the description that sits in your agent's context
+short. Version 0.5 had eleven tools.
+
+## Is it worth telling the agent to use it?
+
+For Claude Code, no. The hook does that. For the others, one line in `AGENTS.md` helps:
 
 ```text
-find_callers(name: string, limit?: number)
+After editing code, call codescope with do=check and fix what it lists.
 ```
-
-```ansi
-  > find_callers parseSource
-  src/indexer.ts:97   indexFile
-```
-
-## find_callees
-
-The functions/methods a symbol calls, resolved to their definitions — the
-outgoing side of the call graph. "What does this depend on?"
-
-```text
-find_callees(name: string, limit?: number)
-```
-
-## impact
-
-The transitive callers of a symbol — everything that could be affected if you
-change it — annotated with hop distance. Run it before editing a widely-used
-function.
-
-```text
-impact(name: string, depth?: number, limit?: number)
-```
-
-```ansi
-  > impact replaceFile
-  [1 hop] method Indexer.indexFile — src/indexer.ts:87
-  [2 hop] method Indexer.indexAll  — src/indexer.ts:54
-  [3 hop] function cmdIndex        — src/cli.ts:107
-```
-
-## context
-
-Given a task or feature query, a compact ranked relevance map: the matching
-symbols plus their immediate call neighbourhood, ordered by how widely each is
-called. The fastest way to orient an agent before a change — graph facts instead
-of file dumps.
-
-```text
-context(query: string, maxSymbols?: number)
-```
-
-## affected
-
-Given a list of changed files, the test files likely affected — found via the
-symbols those files define *and* the import graph (so it reaches tests that
-import the changed module even when they never appear in the call graph). Know
-what to re-run without running anything.
-
-```text
-affected(files: string[], depth?: number)
-```
-
-```ansi
-  > affected src/store.ts
-  3 test file(s) affected:
-    test/store.test.ts
-    test/mcp.test.ts
-    test/indexer.test.ts
-```
-
-## find_references · file_outline · neighborhood · stats
-
-- **find_references** — all references (calls + imports) to a name.
-- **file_outline** — every symbol in a file, in source order — a compact
-  alternative to reading the file.
-- **neighborhood** — the call neighbourhood (callers + callees, a few hops)
-  around a symbol, as a subgraph.
-- **stats** — counts for the indexed graph (files, symbols, refs, by kind/language).
-
-Every tool is also available from the [CLI](/codescope/cli/).
