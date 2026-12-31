@@ -183,15 +183,15 @@ with parameters of any name. What a description leaves out at the start of all i
 Projects were taken in three rounds. Each round is given twice: the first run of a build that had never met those projects, and
 the build after it, once their patterns had been worked in.
 
-| Round | Projects | Addresses | codegraph 1.6.7, whole address | codegraph, at least the end of it | codescope, first run | codescope 1.1.0 |
+| Round | Addresses | codescope, first run | codescope 1.1.0 | codegraph 1.6.7, whole address | codegraph, at least the end of it | Projects |
 |---|--:|--:|--:|--:|--:|--:|
-| 1 | 11 | 3,744 | 840 | 2,523 | **2,640** | 3,523 |
-| 2 | 14 | 3,507 | 613 | 2,239 | **1,203** | 3,389 |
-| 3 | 11 | 3,073 | 586 | 1,557 | **1,201** | 1,602 |
-| All | 36 | 10,324 | 19.7% | 61.2% | **48.9%** | 82.5% |
+| 1 | 3,744 | **2,640** | 3,523 | 840 | 2,523 | 11 |
+| 2 | 3,507 | **1,203** | 3,389 | 613 | 2,239 | 14 |
+| 3 | 3,073 | **1,201** | 1,602 | 586 | 1,557 | 11 |
+| All | 10,324 | **48.9%** | 82.5% | 19.7% | 61.2% | 36 |
 
 - **Expect the first-run column on a project of your own**, and expect it to depend on the framework. At first sight 15 of the 36 projects had
-  95% or more, and 11 had less than 10%. The last column is not a fair test: those projects were looked at.
+  95% or more, and 11 had less than 10%. The 1.1.0 column is not a fair test: those projects were looked at.
 - codegraph keeps an address as it stands at the route, mostly without what the router is mounted under. "At least the end of it" counts those.
 - 1,194 of the 1,471 still missing in round 3 are authentik's, which registers its views in a way of its own.
 - What codescope lists and a description does not have was checked by hand in five projects, by sample: all were real addresses that the project keeps out of
