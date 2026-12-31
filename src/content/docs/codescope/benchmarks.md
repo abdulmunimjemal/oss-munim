@@ -1,6 +1,9 @@
 ---
 title: Benchmarks
-description: How codescope is measured, what came out, and how to repeat it. Sections 1 to 4, 10 and the Elasticsearch, search and token rows of 5
+description: How codescope is measured, what came out, what went wrong, and how to repeat it.
+---
+
+How codescope is measured, what came out, and how to repeat it. Sections 1 to 4, 10 and the Elasticsearch, search and token rows of 5
 were measured with version 1.0.0. On ten projects in C, C++, C#, Go, Java, PHP, Python, Rust and TypeScript, 1.1.0 finds the same 1,312,632 links,
 not one more or less, and objects to the same things, so they still hold. The rest is 1.1.0.
 
