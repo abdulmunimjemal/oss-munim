@@ -56,6 +56,8 @@ codescope uses Cart.add        # who depends on this, with each line
 codescope find "add an item"   # where is that, when you do not know its name
 codescope show checkout        # its source, what it uses, who uses it
 codescope tests Cart.add       # the tests that run it, and how to run them
+codescope explore "how is the total worked out"   # how something works
+codescope map                  # a first look at a project you do not know
 ```
 
 ## Without installing

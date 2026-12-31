@@ -58,7 +58,7 @@ codescope check --json
   ],
   "unsure": [],
   "tests": [
-    { "file": "test/checkout.test.ts", "distance": 1, "names": ["members pay less"] }
+    { "file": "test/checkout.test.ts", "distance": 1, "names": ["members pay less"], "far": false }
   ],
   "loading_tests": [],
   "syntax_errors": [],
@@ -89,4 +89,5 @@ codescope check --json
 | `composer will not find it` | PHP: a class whose file has another name than Composer looks for |
 
 `unsure` holds lines that may be affected but could not be proven. `not_analysed` holds
-changed files in languages codescope does not read.
+changed files in languages codescope does not read. `addresses` holds lines that ask for a
+web address nothing answers any more. A test with `far` is reached only through code that most things use.
