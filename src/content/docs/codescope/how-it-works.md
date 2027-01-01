@@ -28,6 +28,8 @@ For each reference there are three outcomes:
   are listed apart, as possible.
 - **Not ours.** It leads into the standard library or an installed package.
 
+The same links answer the other questions: `callers`, `path`, `explore`, `unused` and `rename` walk them, and `history` asks git.
+
 A tool that is wrong a third of the time gets ignored, by people and by agents. So where
 there is doubt, codescope says less.
 
@@ -35,7 +37,7 @@ there is doubt, codescope says less.
 
 Earlier versions kept a database and a watcher to keep it fresh. An index is one more
 thing that can be out of date, and agents change files, switch branches and open
-worktrees faster than anything can follow. 1.0 keeps nothing. Reading all of Django takes
+worktrees faster than anything can follow. codescope keeps nothing now. Reading all of Django takes
 0.2 seconds, so there is little to save.
 
 As an MCP server it does remember the files it has read, by their size and time, for as

@@ -1,10 +1,10 @@
 ---
 title: Languages
-description: The languages codescope reads, what it knows about each, what judges it, and where it stays silent.
+description: The ten languages codescope follows and the 23 it reads by name, what it knows about each, what judges it, and where it stays silent.
 ---
 
-codescope reads ten languages. Each one is followed by its own rules, and each was
-compared with the program that has the last word on it.
+codescope follows ten languages by their own rules, and each was compared with the program that has the last word on it.
+It reads [23 more by name](#by-name).
 
 | Language | Files | Compared with |
 |---|---|---|
@@ -102,11 +102,16 @@ there. A function whose name stands in a text, such as a WordPress hook, is list
 possible use. Services, routes and events that a framework finds by other names are not
 followed.
 
-## Not these
+## By name
 
-Ruby, Kotlin, Swift, Scala and others are not read. For finding names in those,
-[codegraph](https://github.com/colbymchenry/codegraph) covers many more languages, and
-[codescope 0.5](/codescope/upgrading/) read some of them by name.
+These are read without types: Ruby, Kotlin, Scala, Groovy, Swift, Objective-C, Dart, Lua, Elixir, Erlang, Zig, shell, R, Julia,
+Haskell, OCaml, Perl, Solidity, SQL, Terraform, Protobuf, GraphQL and Cython.
 
-A language is added when it can be followed by its own rules and measured against its own
-compiler, not before.
+codescope finds what is defined there and where the same name is used, so `find`, `explore`, `show`, `uses`, `callers`, `tests`, `history`, `map` and `rename` work.
+What it cannot know is which of two methods with the same name is meant. So:
+
+- Where a name is declared once, its uses are listed as such. Where it is declared often, they are "possible".
+- `check` never calls anything in these languages BROKEN. It says "found by name only", for you to look at.
+- `unused` leaves them out.
+
+A language moves up when it can be followed by its own rules and measured against its own compiler, not before.

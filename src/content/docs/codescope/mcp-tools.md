@@ -1,6 +1,6 @@
 ---
 title: With your agent
-description: The hook that speaks up after a breaking edit, and the one MCP tool with five questions.
+description: The hook that speaks up after a breaking edit, and the one MCP tool.
 ---
 
 `codescope install claude` adds two things: a hook, which works without the
@@ -38,19 +38,26 @@ There is one MCP tool, `codescope`. It only reads.
 |---|---|
 | `check` | What did my edits break, what do they affect, which tests should run? |
 | `uses` | What uses this? Every line, by meaning and not by text. |
-| `find` | Where is that? The likeliest places for a question in words. |
+| `explore` | How does this work? The likeliest code for a question in words, and how it hangs together. |
+| `find` | Where is that? Only the places. |
 | `show` | The source of something, what it uses and who uses it. Or the outline of a file. |
 | `tests` | Which test files run this, likeliest first? |
+| `callers`, `calls`, `path` | Who calls it, what it calls, how the one leads to the other |
+| `family` | What is above and below a type |
+| `routes` | Which function answers this web address, and what asks for it |
+| `history` | Who changed it and why, and what changes along with it |
+| `rename` | What a rename would edit. It does not write: the answer says the command that does. |
+| `map`, `unused` | What is in this project, and what nothing uses |
 
 | Also | |
 |---|---|
-| `what` | For `find`: the words. For `uses`, `show` and `tests`: `name`, `Owner.name`, `file:name` or `file:line` |
+| `what` | For `find` and `explore`: the words. For `routes`: an address. For the others: `name`, `Owner.name`, `file:name` or `file:line` |
+| `new` | For `rename`: the new name |
 | `base` | For `check`: a branch or commit to compare with |
 | `all` | Do not shorten long lists |
 | `root` | Another folder, for example a second worktree |
 
-One tool with five questions keeps the description that sits in your agent's context
-short. Version 0.5 had eleven tools.
+It stays one tool, because the description of every tool sits in your agent's context all day. This one takes about 700 tokens.
 
 ## Is it worth telling the agent to use it?
 
