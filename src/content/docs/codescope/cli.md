@@ -190,10 +190,11 @@ $ codescope routes /application
 
 The address is put together from what the router is mounted under, constants and class annotations. Prefixes, groups and
 versions are followed through files. It knows Express, Fastify, Hono, Koa, NestJS, Next.js, SvelteKit, FastAPI, Flask,
-Flask-RESTful, Flask-AppBuilder, Django and Django REST framework, Spring (Java and Kotlin), JAX-RS, ASP.NET, Gin, Echo, Chi, Gorilla,
-Beego, `net/http`, Laravel, Symfony, axum and Actix.
+Flask-RESTful, Flask-AppBuilder, Django, Django REST framework and django-ninja, Rails, Spring (Java and Kotlin), WebFlux, JAX-RS, Micronaut, Ktor,
+ASP.NET, Gin, Echo, Chi, Gorilla, Beego, `net/http`, gRPC gateways, Laravel, Symfony, WordPress, Nextcloud, Nuxt, Astro, Medusa, axum, Actix,
+poem and others.
 
-How much it finds depends on the framework and on what a project builds on top of it: in 36 projects it had not seen, 49% of
+How much it finds depends on the framework and on what a project builds on top of it: in 65 projects it had not seen, 49% of
 the addresses at first sight, all of them in some and none in others. [The numbers](/codescope/benchmarks/#6-web-addresses).
 
 ## rename
